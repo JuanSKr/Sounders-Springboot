@@ -37,11 +37,48 @@ This project is a social media web application implemented using Java and JavaSc
 
 ## Installation Instructions
 
-1. Clone the repository: `git clone https://github.com/JuanSKr/Sounder-Springboot.git`
-2. Navigate to the project directory: `cd sounders`
-3. Update the `application.properties` file with your database credentials.
-4. Build the project: `mvn clean install`
-5. Run the application: `java -jar target/SounderApplication.jar`
+Use JDK 17 or 21, Maven 3.9, and a running MySQL server.
+
+1. Clone the repository and enter the directory that contains `pom.xml`.
+
+   ```sh
+   git clone https://github.com/JuanSKr/Sounders-Springboot.git
+   cd Sounders-Springboot
+   ```
+
+2. On your local MySQL server (`localhost:3306`), create the database if your application user cannot create it automatically.
+
+   ```sql
+   CREATE DATABASE IF NOT EXISTS sounders CHARACTER SET utf8mb4;
+   ```
+
+   Hibernate creates the tables on startup. Use a MySQL account that can create and update tables in `sounders`.
+
+3. Set the database credentials in the terminal you'll use to build and run the app. Replace `your_mysql_user` with your MySQL username.
+
+   **Bash**
+
+   ```bash
+   export SPRING_DATASOURCE_USERNAME='your_mysql_user'
+   read -rs -p 'MySQL password: ' SPRING_DATASOURCE_PASSWORD
+   export SPRING_DATASOURCE_PASSWORD
+   ```
+
+   **PowerShell 7.1+**
+
+   ```powershell
+   $env:SPRING_DATASOURCE_USERNAME = 'your_mysql_user'
+   $env:SPRING_DATASOURCE_PASSWORD = Read-Host 'MySQL password' -MaskInput
+   ```
+
+   If MySQL runs elsewhere, set `SPRING_DATASOURCE_URL` to override the [default JDBC URL](src/main/resources/application.properties). For example, use `jdbc:mysql://localhost:3307/sounders` for port 3307.
+
+4. Build and run Sounders in the same terminal. Keep MySQL running during the build because the test loads the application and connects to the database.
+
+   ```sh
+   mvn clean package
+   java -jar target/sounders-0.0.1-SNAPSHOT.jar
+   ```
 
 ## Getting Started
 
